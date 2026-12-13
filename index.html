@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শুভ জন্মদিন, অনলাইন বোন Roja! 👑</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans Bengali', 'Hind Siliguri', 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #14020b;
+    color: #fff;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  #fxCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .bg-floats {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .float-item {
+    position: absolute;
+    font-size: 16px;
+    opacity: 0.45;
+    animation: driftUp linear infinite;
+  }
+  @keyframes driftUp {
+    0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.55; }
+    80% { opacity: 0.55; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .mobile-frame {
+    width: 100%;
+    max-width: 415px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 5;
+    padding: 18px 16px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.5s ease;
+  }
+
+  .theme-dark {
+    background: radial-gradient(circle at 50% 0%, #59082e 0%, #240212 58%, #0f0107 100%);
+    color: #fff;
+  }
+  .theme-pink {
+    background: linear-gradient(180deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+    color: #4a0728;
+  }
+
+  .step {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: slidePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .step.active { display: flex; }
+
+  @keyframes slidePop {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .top-pill {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    color: #ffd166;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .theme-pink .top-pill {
+    background: #fff;
+    border-color: #ff0a54;
+    color: #c9184a;
+  }
+
+  .glossy-btn {
+    background: linear-gradient(180deg, #ff477e 0%, #ff0a54 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 14px 22px;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 345px;
+    margin-top: 18px;
+    box-shadow: 0 10px 24px rgba(255, 10, 84, 0.5), inset 0 2px 3px rgba(255,255,255,0.45);
+    transition: transform 0.15s;
+  }
+  .glossy-btn:active { transform: scale(0.96); }
+
+  /* 1. LOCK SCREEN */
+  .big-time {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ff758f;
+    text-shadow: 0 0 22px rgba(255, 10, 84, 0.65);
+    margin-top: 6px;
+    line-height: 1.1;
+  }
+  .sub-date {
+    font-size: 13px;
+    color: #ffb3c1;
+    margin: 6px 0 16px;
+  }
+  .vault-card {
+    background: rgba(46, 6, 26, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid #ff477e;
+    border-radius: 30px;
+    padding: 22px 16px;
+    width: 100%;
+    box-shadow: 0 0 35px rgba(255, 10, 84, 0.4), inset 0 0 20px rgba(255, 117, 143, 0.15);
+  }
+  .avatar-ring {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #ffd166, #ff0a54);
+    box-shadow: 0 0 22px rgba(255, 10, 84, 0.7);
+  }
+  .avatar-svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #2b0316;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .p-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid #ff8fa3;
+  }
+  .p-dot.filled {
+    background: #ff0a54;
+    border-color: #ffd166;
+    box-shadow: 0 0 10px #ff0a54;
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    max-width: 255px;
+    margin: 0 auto;
+  }
+  .k-btn {
+    height: 50px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .k-btn:active { background: #ff0a54; }
+
+  .hint-pill {
+    margin-top: 14px;
+    background: rgba(255, 209, 102, 0.14);
+    border: 1px dashed #ffd166;
+    color: #ffd166;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 2. CALENDAR */
+  .cal-card {
+    background: #fff;
+    color: #2b0316;
+    border-radius: 22px;
+    width: 268px;
+    overflow: hidden;
+    margin: 14px auto;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+  .cal-head {
+    background: linear-gradient(90deg, #b5179e, #ff0a54);
+    color: #fff;
+    padding: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .cal-ribbon {
+    position: absolute;
+    top: 10px; right: -26px;
+    background: #ffd166;
+    color: #2b0316;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 3px 28px;
+    transform: rotate(35deg);
+  }
+  .cal-body { padding: 18px 14px; }
+  .cal-num {
+    font-size: 62px;
+    font-weight: 900;
+    color: #ff0a54;
+    line-height: 1;
+  }
+  .bento-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-top: 14px;
+  }
+  .b-tile {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: left;
+  }
+  .b-tile h4 { color: #ffd166; font-size: 13px; margin-bottom: 4px; }
+  .b-tile p { font-size: 11.5px; color: #ffe5ec; line-height: 1.45; }
+
+  /* 3. PRINCESS CARD */
+  .princess-frame {
+    width: 225px;
+    height: 265px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 26px;
+    box-shadow: 0 16px 35px rgba(201, 24, 74, 0.25);
+    margin: 12px auto;
+  }
+  .princess-art {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ff758f 0%, #ffb3c1 55%, #ffe5ec 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .princess-art img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* 4. POP BALLOONS */
+  .balloon-box {
+    background: rgba(255, 255, 255, 0.84);
+    border: 2px solid #fff;
+    border-radius: 26px;
+    padding: 16px 12px;
+    width: 100%;
+    margin: 12px 0;
+    box-shadow: 0 12px 28px rgba(201, 24, 74, 0.14);
+  }
+  .prog-pill {
+    background: #fff0f3;
+    border-radius: 50px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #ffb3c1;
+  }
+  .track {
+    width: 100%;
+    height: 6px;
+    background: #ffccd5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0a54, #ff758f);
+    transition: width 0.3s;
+  }
+  .b-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .b-orb {
+    height: 58px;
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: inset -5px -6px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .b-orb.popped { opacity: 0.12; pointer-events: none; transform: scale(0.4); }
+  .quote-pill {
+    background: #fff;
+    color: #c9184a;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.45;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  /* 5. CAKE */
+  .cake-stage {
+    margin: 46px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .cake-top {
+    width: 165px; height: 48px;
+    background: linear-gradient(90deg, #ff0a54, #ff477e);
+    border-radius: 16px 16px 0 0;
+    position: relative;
+    border-bottom: 4px dotted #fff;
+  }
+  .cake-bot {
+    width: 225px; height: 62px;
+    background: linear-gradient(90deg, #ff477e, #ff758f);
+    border-radius: 12px 12px 6px 6px;
+    position: relative;
+    border-bottom: 4px dotted #fff;
+    box-shadow: 0 14px 28px rgba(201, 24, 74, 0.28);
+  }
+  .cake-plate {
+    width: 255px; height: 12px;
+    background: #fff;
+    border-radius: 50px;
+  }
+  .candles {
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    top: -36px;
+    width: 120px;
+    left: 22px;
+  }
+  .candle {
+    width: 9px; height: 36px;
+    background: repeating-linear-gradient(45deg, #ffd166, #ffd166 4px, #fff 4px, #fff 8px);
+    border-radius: 3px;
+    position: relative;
+  }
+  .flame {
+    width: 14px; height: 20px;
+    background: radial-gradient(circle, #fff 15%, #ffd166 60%, #ff0a54 95%);
+    border-radius: 50% 50% 25% 25%;
+    position: absolute;
+    top: -22px; left: -2.5px;
+    box-shadow: 0 0 14px #ffd166;
+    animation: flicker 0.25s infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(1.16); }
+  }
+  .slice-line {
+    width: 4px;
+    height: 110px;
+    background: #fff;
+    position: absolute;
+    top: 0; left: 50%;
+    display: none;
+    box-shadow: 0 0 12px #fff;
+  }
+
+  /* 6. POLAROID WALL & STORYBOOK */
+  .tabs-bar {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 4px;
+    margin: 12px 0 16px;
+  }
+  .t-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .t-btn.active {
+    background: #ff0a54;
+    box-shadow: 0 4px 12px rgba(255, 10, 84, 0.45);
+  }
+  .wall-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+  .p-tile {
+    background: #fff;
+    color: #2b0316;
+    padding: 8px 8px 14px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  }
+  .p-tile:nth-child(odd) { transform: rotate(-1.5deg); }
+  .p-tile:nth-child(even) { transform: rotate(1.5deg); }
+  .p-art {
+    width: 100%;
+    height: 118px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .p-art img { width: 100%; height: 100%; object-fit: cover; }
+
+  .book-sheet {
+    display: none;
+    background: #fffdf9;
+    color: #2b0316;
+    border-radius: 22px;
+    padding: 18px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  }
+
+  /* 7. WAX SEAL ENVELOPE & LETTER */
+  .envelope-card {
+    background: linear-gradient(135deg, #fffdf9, #ffe5ec);
+    color: #590d22;
+    border-radius: 24px;
+    padding: 34px 20px;
+    width: 100%;
+    border: 2px solid #ffd166;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+    margin: 14px 0;
+  }
+  .wax-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff0a54, #9b0b38);
+    color: #ffd166;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    border: 3px solid #ffd166;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(155, 11, 56, 0.55);
+  }
+  .letter-sheet {
+    display: none;
+    background: #fffdf9;
+    color: #2b0316;
+    border-radius: 22px;
+    padding: 22px 18px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.75;
+    border-top: 6px solid #ff0a54;
+    width: 100%;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+  }
+  .para-item {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ffccd5;
+  }
+  .heart-btn {
+    background: #ffe5ec;
+    border: none;
+    color: #c9184a;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* 8. BIRTHDAY BLESSINGS */
+  .bless-box {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    border-radius: 16px;
+    padding: 14px 16px;
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bless-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #ffd166;
+  }
+  .bless-body {
+    display: none;
+    font-size: 12.5px;
+    color: #ffccd5;
+    margin-top: 8px;
+    line-height: 1.55;
+  }
+
+  .music-btn {
+    position: fixed;
+    top: 12px; right: 12px;
+    background: rgba(20, 2, 11, 0.85);
+    border: 1px solid #ffd166;
+    color: #ffd166;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 900;
+  }
+</style>
+</head>
+<body class="theme-dark" id="mainBody">
+
+<div class="bg-floats" id="floats"></div>
+<canvas id="fxCanvas"></canvas>
+<button type="button" class="music-btn" id="musicBtn" onclick="toggleAudio()">🎵 গান: চালু</button>
+
+<div class="mobile-frame">
+
+  <!-- 1. LOCK SCREEN -->
+  <div class="step active" id="st1">
+    <div class="big-time">১২:০০ AM</div>
+    <div class="sub-date">14 November 2014 • অনলাইন বোনের জন্মদিন ✨</div>
+
+    <div class="vault-card">
+      <div class="avatar-ring">
+        <div class="avatar-svg">
+          <svg width="76" height="76" viewBox="0 0 100 100">
+            <defs><radialGradient id="g1"><stop offset="0%" stop-color="#ff758f"/><stop offset="100%" stop-color="#590d22"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g1)"/>
+            <path d="M26 50 Q26 20 50 20 Q74 20 74 50 L78 86 L22 86 Z" fill="#3c0919"/>
+            <polygon points="40,24 45,12 50,21 55,12 60,24" fill="#ffd166"/>
+            <circle cx="50" cy="48" r="18" fill="#ffe5d9"/>
+            <circle cx="44" cy="48" r="2.3" fill="#2b0316"/>
+            <circle cx="56" cy="48" r="2.3" fill="#2b0316"/>
+            <path d="M46 55 Q50 59 54 55" stroke="#c9184a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M30 88 Q50 68 70 88 Z" fill="#ff0a54"/>
+          </svg>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: #ffccd5;">✨ স্ক্রিনের ওপারের মিষ্টি বোন Roja-র জন্য ✨</p>
+      <h3 style="margin-top: 4px; font-size: 14px;">পাসওয়ার্ড দিয়ে খোলো 🔒</h3>
+
+      <div class="pin-dots">
+        <div class="p-dot" id="d0"></div>
+        <div class="p-dot" id="d1"></div>
+        <div class="p-dot" id="d2"></div>
+        <div class="p-dot" id="d3"></div>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="k-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="k-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="k-btn" onclick="pressDigit('3')">3</button>
+        <button type="button" class="k-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="k-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="k-btn" onclick="pressDigit('6')">6</button>
+        <button type="button" class="k-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="k-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="k-btn" onclick="pressDigit('9')">9</button>
+        <button type="button" class="k-btn" style="font-size:12px; color:#ff758f;" onclick="clearDigits()">CLR</button>
+        <button type="button" class="k-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="k-btn" style="font-size:15px; color:#ffd166;" onclick="delDigit()">⌫</button>
+      </div>
+
+      <p id="errLine" style="color: #ff758f; font-size: 12px; margin-top: 8px;"></p>
+    </div>
+
+    <div class="hint-pill" onclick="unlockAll()">💡 পিন: 2927 (এখানে ট্যাপ করেও খুলতে পারবে)</div>
+  </div>
+
+  <!-- 2. GOLDEN DAY CALENDAR -->
+  <div class="step" id="st2">
+    <span class="top-pill">👑 বিশেষ দিন • 14 NOVEMBER 2014 👑</span>
+    <p style="font-size: 13px; color: #ffccd5;">দূরত্ব যতই হোক, শুভেচ্ছা একদম কাছের...</p>
+    <h2 style="font-size: 23px; color: #ffd166; margin-top: 4px; font-weight: 800;">শুভ জন্মদিন, অনলাইন বোন Roja! 🎂</h2>
+
+    <div class="cal-card">
+      <div class="cal-ribbon">2014</div>
+      <div class="cal-head">NOVEMBER</div>
+      <div class="cal-body">
+        <div class="cal-num">14</div>
+        <p style="font-size: 14px; font-weight: 800; color: #ff0a54; margin-top: 6px;">যেদিন আমাদের মিষ্টি বোনটি জন্মেছিল ✨</p>
+        <p style="font-size: 10.5px; color: #777; margin-top: 4px;">শুক্রবার • 14 NOVEMBER 2014</p>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; line-height: 1.6; color: #ffe5ec;">
+      দেখা হয়নি সামনাসামনি, তবুও মেসেজ আর হাসি-আড্ডায় তুমি একদম আপন ছোট বোনের মতো হয়ে গেছো, <b>Roja</b>! ✨
+    </p>
+
+    <div class="bento-2">
+      <div class="b-tile">
+        <h4>💬 সেরা চ্যাট পার্টনার</h4>
+        <p>যেকোনো বোরিং দিনকেও এক নিমিষে হাসিখুশি করে তোলো।</p>
+      </div>
+      <div class="b-tile">
+        <h4>🌐 স্ক্রিনের ওপারের বোন</h4>
+        <p>শহর আলাদা হলেও দোয়া আর শুভকামনায় সবসময় কাছের।</p>
+      </div>
+      <div class="b-tile" style="grid-column: span 2;">
+        <h4>👑 জন্মদিনের তারা</h4>
+        <p>14 November 2014 থেকে শুরু হওয়া সুন্দর পথচলা আরও উজ্জ্বল হোক।</p>
+      </div>
+    </div>
+
+    <button type="button" class="glossy-btn" onclick="goStep('st3', 'theme-pink')">পরের সারপ্রাইজ দেখো 👑 →</button>
+  </div>
+
+  <!-- 3. PRINCESS PORTRAIT -->
+  <div class="step" id="st3">
+    <span class="top-pill">👑 অনলাইন বোন ROJA-র স্পেশাল কার্ড</span>
+
+    <div class="princess-frame">
+      <div class="princess-art" id="artBox">
+        <svg width="205" height="245" viewBox="0 0 200 240">
+          <defs>
+            <linearGradient id="bgP" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff758f"/><stop offset="100%" stop-color="#ffe5ec"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="240" fill="url(#bgP)"/>
+          <circle cx="100" cy="95" r="55" fill="#ffb3c1" opacity="0.5"/>
+          <path d="M55 95 Q55 35 100 35 Q145 35 145 95 L155 180 L45 180 Z" fill="#590d22"/>
+          <polygon points="82,42 90,26 100,38 110,26 118,42" fill="#ffd166"/>
+          <circle cx="100" cy="95" r="32" fill="#ffe5d9"/>
+          <ellipse cx="88" cy="95" rx="4" ry="5" fill="#2b0316"/>
+          <ellipse cx="112" cy="95" rx="4" ry="5" fill="#2b0316"/>
+          <circle cx="87" cy="93" r="1.5" fill="#fff"/>
+          <circle cx="111" cy="93" r="1.5" fill="#fff"/>
+          <ellipse cx="82" cy="103" rx="5" ry="2.5" fill="#ff758f" opacity="0.6"/>
+          <ellipse cx="118" cy="103" rx="5" ry="2.5" fill="#ff758f" opacity="0.6"/>
+          <path d="M94 107 Q100 113 106 107" stroke="#c9184a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M68 140 Q100 125 132 140 L165 240 L35 240 Z" fill="#ff0a54"/>
+          <path d="M78 140 Q100 155 122 140 L135 240 L65 240 Z" fill="#ff758f"/>
+          <text x="35" y="55" font-size="18">🌸</text>
+          <text x="155" y="65" font-size="18">✨</text>
+          <text x="30" y="135" font-size="16">🦋</text>
+        </svg>
+      </div>
+    </div>
+
+    <label style="font-size: 12px; color: #c9184a; font-weight: 700; text-decoration: underline; cursor: pointer;">
+      📸 গ্যালারি থেকে Roja-র প্রোফাইল ছবি বসাও
+      <input type="file" accept="image/*" style="display:none;" onchange="loadPhoto(event)">
+    </label>
+
+    <p style="font-size: 15px; font-weight: 700; margin-top: 10px;">শুভ জন্মদিন, পিচ্চি অনলাইন বোন</p>
+    <h1 style="font-size: 36px; font-weight: 900; color: #c9184a;">Roja!</h1>
+    <p style="font-size: 13px; line-height: 1.55; max-width: 310px; margin-top: 6px;">
+      অনলাইনে পরিচয় হলেও তোমার ভদ্রতা, মজার কথা আর মিষ্টি স্বভাব তোমাকে একদম আলাদা করে তুলেছে। ✨
+    </p>
+
+    <button type="button" class="glossy-btn" onclick="goStep('st4', 'theme-pink')">বেলুন ফাটানোর খেলা খোলো 🎁 →</button>
+  </div>
+
+  <!-- 4. POP 10 BALLOONS -->
+  <div class="step" id="st4">
+    <p style="font-size: 13px;">প্রতিটি বেলুনে ট্যাপ করে ফাটাও...</p>
+    <h1 style="font-size: 27px; font-weight: 900; color: #c9184a;">১০টি বেলুন ও ১০টি উইশ 🎈</h1>
+
+    <div class="balloon-box">
+      <div class="prog-pill">
+        <p id="bStatus" style="font-size: 12px; font-weight: 800; color: #ff0a54;">🎈 আরও 10টি বেলুন বাকি আছে</p>
+        <div class="track"><div class="fill" id="bFill"></div></div>
+      </div>
+
+      <div class="b-grid" id="bGrid"></div>
+
+      <div class="quote-pill" id="bQuote">যেকোনো বেলুনে ট্যাপ করলে Roja-র জন্য একটি উইশ দেখাবে! 🎉</div>
+    </div>
+
+    <button type="button" class="glossy-btn" id="bBtn" onclick="goStep('st5', 'theme-pink')">কেকের পর্বে যাও 🎂 →</button>
+  </div>
+
+  <!-- 5. BLOW & SLICE CAKE -->
+  <div class="step" id="st5">
+    <p style="font-size: 13px;">চোখ বন্ধ করে সুন্দর একটা উইশ করো...</p>
+    <h1 id="ckTitle" style="font-size: 26px; font-weight: 900; color: #c9184a;">অনলাইন কেকের মোমবাতি নেভাও 🎂</h1>
+    <p id="ckSub" style="font-size: 12px; margin-top: 4px;">দূর থেকে পাঠানো ভার্চুয়াল কেক—নিচের বাটনে চাপ দাও ✨</p>
+
+    <div class="cake-stage">
+      <div class="cake-top">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="slice-line" id="cut1"></div>
+      </div>
+      <div class="cake-bot">
+        <div class="slice-line" id="cut2" style="height: 62px;"></div>
+      </div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <button type="button" class="glossy-btn" id="ckBtn" onclick="runCake()">মোমবাতি নেভাও 💨</button>
+  </div>
+
+  <!-- 6. POLAROID WALL & STORYBOOK -->
+  <div class="step" id="st6">
+    <span class="top-pill">📖 অনলাইন আড্ডার স্মৃতি অ্যালবাম</span>
+    <h1 style="font-size: 26px; font-weight: 900; color: #ffd166;">মিষ্টি স্মৃতির পাতা</h1>
+    <p style="font-size: 12.5px; color: #ffccd5;">চ্যাট, হাসি আর সুন্দর কথার ছোট্ট সংগ্রহ...</p>
+
+    <div class="tabs-bar">
+      <button type="button" class="t-btn active" id="tabW" onclick="setTab('wall')">📌 স্মৃতি ওয়াল</button>
+      <button type="button" class="t-btn" id="tabB" onclick="setTab('book')">📖 ছোট্ট গল্প</button>
+    </div>
+
+    <div class="wall-grid" id="wallGrid">
+      <div class="p-tile">
+        <div class="p-art" id="tile0" style="background: linear-gradient(135deg, #ff758f, #c9184a);">
+          <span style="font-size:44px;">🌸</span>
+        </div>
+        <p style="font-size: 12px; font-weight: 800; color: #c9184a; margin-top: 6px;">14 Nov 2014</p>
+      </div>
+      <div class="p-tile">
+        <div class="p-art" style="background: linear-gradient(135deg, #ff9f1c, #e71d36);">
+          <span style="font-size:44px;">💬</span>
+        </div>
+        <p style="font-size: 12px; font-weight: 800; color: #c9184a; margin-top: 6px;">মজার চ্যাট</p>
+      </div>
+      <div class="p-tile">
+        <div class="p-art" style="background: linear-gradient(135deg, #7209b7, #3a0ca3);">
+          <span style="font-size:44px;">🌐</span>
+        </div>
+        <p style="font-size: 12px; font-weight: 800; color: #c9184a; margin-top: 6px;">দূরত্বহীন বন্ধন</p>
+      </div>
+      <div class="p-tile">
+        <div class="p-art" style="background: linear-gradient(135deg, #ff0a54, #800f2f);">
+          <span style="font-size:44px;">👑</span>
+        </div>
+        <p style="font-size: 12px; font-weight: 800; color: #c9184a; margin-top: 6px;">সেরা অনলাইন বোন</p>
+      </div>
+    </div>
+
+    <div class="book-sheet" id="bookSheet">
+      <span style="font-size: 10.5px; font-weight: 800; color: #ff0a54;" id="bkTag">14 NOVEMBER 2014</span>
+      <h3 id="bkHead" style="margin: 4px 0 8px; font-size: 17px; font-weight: 800;">একটা মিষ্টি শুরু</h3>
+      <p id="bkBody" style="font-size: 13px; color: #444; line-height: 1.65;">
+        14 November 2014 তারিখে পৃথিবীতে এসেছিল আমাদের মিষ্টি অনলাইন বোন Roja।
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+        <button type="button" style="border:none; background:#ffe5ec; color:#c9184a; padding:7px 14px; border-radius:20px; font-weight:700; cursor:pointer;" onclick="flipStory(-1)">← আগের পাতা</button>
+        <span id="bkNum" style="font-size: 12px; font-weight: 700; color: #888;">পাতা 1 / 4</span>
+        <button type="button" style="border:none; background:#ff0a54; color:#fff; padding:7px 14px; border-radius:20px; font-weight:700; cursor:pointer;" onclick="flipStory(1)">পরের পাতা →</button>
+      </div>
+    </div>
+
+    <button type="button" class="glossy-btn" onclick="goStep('st7', 'theme-dark')">চিঠির খাম খোলো 💌 →</button>
+  </div>
+
+  <!-- 7. WAX SEAL ENVELOPE & LETTER -->
+  <div class="step" id="st7">
+    <p style="font-size: 12.5px; color: #ffccd5;">অনলাইন ভাইয়ের পক্ষ থেকে ছোট্ট চিঠি...</p>
+    <h1 style="font-size: 26px; font-weight: 900; color: #ffd166; margin-bottom: 12px;">Roja-র জন্য চিঠি</h1>
+
+    <div class="envelope-card" id="envBox">
+      <div class="wax-btn" onclick="openLetter()">R</div>
+      <h3 style="color: #c9184a;">প্রাপক: প্রিয় অনলাইন বোন Roja ✨</h3>
+      <p style="font-size: 11px; color: #800f2f; margin-top: 4px;">জন্মদিন: 14 NOVEMBER 2014</p>
+      <button type="button" class="glossy-btn" onclick="openLetter()">সিলমোহর ভেঙে চিঠি পড়ো ✨</button>
+    </div>
+
+    <div class="letter-sheet" id="letterBox">
+      <h3 style="font-size: 20px; color: #c9184a; margin-bottom: 10px; font-weight: 800;">প্রিয় অনলাইন বোন Roja,</h3>
+
+      <div class="para-item">
+        <p>আমাদের পরিচয় অনলাইনে, সামনাসামনি কখনো দেখা হয়নি—তবুও তোমার সুন্দর কথা, সম্মান আর হাসিখুশি স্বভাবের কারণে তুমি একদম আপন ছোট বোনের মতো হয়ে গেছো।</p>
+        <button type="button" class="heart-btn" onclick="likeBlock(this)">✨ <span class="cnt">1</span></button>
+      </div>
+
+      <div class="para-item">
+        <p>পড়াশোনায় অনেক ভালো করো, নিজের স্বপ্নগুলো পূরণ করো এবং অনলাইনে-অফলাইনে সবসময় নিরাপদ ও হাসিখুশি থেকো—এই দোয়াই করি।</p>
+        <button type="button" class="heart-btn" onclick="likeBlock(this)">✨ <span class="cnt">5</span></button>
+      </div>
+
+      <div class="para-item" style="border:none;">
+        <p>দূর থেকে পাঠানো এই ছোট্ট ওয়েবসাইটটাই তোমার জন্মদিনের উপহার। অনেক অনেক শুভকামনা, শুভ জন্মদিন Roja! 🎉✨</p>
+        <button type="button" class="heart-btn" onclick="likeBlock(this)">✨ <span class="cnt">12</span></button>
+      </div>
+
+      <p style="text-align: center; font-size: 15px; font-weight: 800; color: #ff0a54; margin-top: 6px;">ইতি, তোমার অনলাইন ভাইয়া 🌟</p>
+    </div>
+
+    <button type="button" class="glossy-btn" id="finalBtn" style="display:none;" onclick="goStep('st8', 'theme-dark')">শেষ ৪টি দোয়া দেখো 🎁 →</button>
+  </div>
+
+  <!-- 8. BIRTHDAY BLESSINGS -->
+  <div class="step" id="st8">
+    <p style="font-size: 12.5px; color: #ffccd5;">14 November 2014 উদযাপন</p>
+    <h1 style="font-size: 27px; font-weight: 900; color: #ffd166; margin-bottom: 14px;">শুভ জন্মদিন, Roja!</h1>
+
+    <h4 style="color: #ff758f; margin-bottom: 12px; font-size: 13.5px;">✨ অনলাইন বোনের জন্য ৪টি বিশেষ দোয়া ✨</h4>
+
+    <div class="bless-box" onclick="toggleBless('bl1', this)">
+      <div class="bless-head"><span>🌸 সুস্থতা ও হাসিখুশি মন</span><span class="st">খুলতে ট্যাপ করো 🔑</span></div>
+      <div class="bless-body" id="bl1">প্রতিটি সকাল যেন ভালো স্বাস্থ্য, প্রশান্তি আর মুখভরা হাসি নিয়ে শুরু হয়।</div>
+    </div>
+
+    <div class="bless-box" onclick="toggleBless('bl2', this)">
+      <div class="bless-head"><span>🤲 কবুল হওয়া দোয়া</span><span class="st">খুলতে ট্যাপ করো 🔑</span></div>
+      <div class="bless-body" id="bl2">তোমার মনের প্রতিটি ভালো আশা ও নেক দোয়া যেন সুন্দরভাবে কবুল হয়।</div>
+    </div>
+
+    <div class="bless-box" onclick="toggleBless('bl3', this)">
+      <div class="bless-head"><span>📚 পড়াশোনায় সাফল্য</span><span class="st">খুলতে ট্যাপ করো 🔑</span></div>
+      <div class="bless-body" id="bl3">পড়াশোনা আর পছন্দের প্রতিটি কাজে যেন দারুণ সাফল্য অর্জন করো।</div>
+    </div>
+
+    <div class="bless-box" onclick="toggleBless('bl4', this)">
+      <div class="bless-head"><span>🌟 নিরাপদ ও উজ্জ্বল ভবিষ্যৎ</span><span class="st">খুলতে ট্যাপ করো 🔑</span></div>
+      <div class="bless-body" id="bl4">সবসময় ভালো মানুষের সঙ্গ পাও, নিরাপদ থাকো এবং ভাই-বোনের এই সুন্দর সম্মান আজীবন অটুট থাকুক।</div>
+    </div>
+
+    <button type="button" class="glossy-btn" onclick="blastFx(140)">🎆 আতশবাজি ফাটাও!</button>
+    <button type="button" style="background:none; border:none; color:#ffccd5; margin-top:14px; font-size:13px; text-decoration:underline; cursor:pointer;" onclick="location.reload()">↻ আবার প্রথম থেকে দেখো</button>
+  </div>
+
+</div>
+
+<script>
+  var PASS = "2927";
+  var typedPin = "";
+
+  var floatsEl = document.getElementById("floats");
+  var icons = ["🌸", "✨", "🎉", "🦋", "🌟"];
+  for (var f = 0; f < 18; f++) {
+    var sp = document.createElement("div");
+    sp.className = "float-item";
+    sp.innerHTML = icons[f % icons.length];
+    sp.style.left = (Math.random() * 95) + "%";
+    sp.style.animationDuration = (Math.random() * 8 + 7) + "s";
+    sp.style.animationDelay = (Math.random() * 6) + "s";
+    floatsEl.appendChild(sp);
+  }
+
+  var actx = null;
+  var soundOn = true;
+  var loopTimer = null;
+  var stepIdx = 0;
+  var tune = [
+    [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.2],
+    [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.2],
+    [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.2],
+    [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.4]
+  ];
+
+  function playMusic() {
+    if (!soundOn || loopTimer) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+      function nextNote() {
+        if (!soundOn) { loopTimer = null; return; }
+        var n = tune[stepIdx % tune.length];
+        var osc = actx.createOscillator();
+        var gain = actx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n[0], actx.currentTime);
+        gain.gain.setValueAtTime(0.08, actx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + n[1]);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start();
+        osc.stop(actx.currentTime + n[1]);
+        stepIdx++;
+        loopTimer = setTimeout(nextNote, n[1] * 640);
+      }
+      nextNote();
+    } catch (e) {}
+  }
+
+  function toggleAudio() {
+    soundOn = !soundOn;
+    document.getElementById("musicBtn").innerHTML = soundOn ? "🎵 গান: চালু" : "🔇 গান: বন্ধ";
+    if (soundOn) {
+      playMusic();
+    } else if (loopTimer) {
+      clearTimeout(loopTimer);
+      loopTimer = null;
+    }
+  }
+
+  function goStep(id, theme) {
+    var pages = document.getElementsByClassName("step");
+    for (var i = 0; i < pages.length; i++) pages[i].className = "step";
+    document.getElementById(id).className = "step active";
+    document.getElementById("mainBody").className = theme;
+    window.scrollTo(0, 0);
+  }
+
+  function syncDots() {
+    for (var i = 0; i < 4; i++) {
+      document.getElementById("d" + i).className = i < typedPin.length ? "p-dot filled" : "p-dot";
+    }
+  }
+
+  function pressDigit(d) {
+    if (typedPin.length < 4) {
+      typedPin += d;
+      syncDots();
+      if (typedPin.length === 4) {
+        if (typedPin === PASS) {
+          unlockAll();
+        } else {
+          document.getElementById("errLine").innerHTML = "ভুল পিন! 2927 দিয়ে চেষ্টা করো ✨";
+          typedPin = "";
+          setTimeout(syncDots, 300);
+        }
+      }
+    }
+  }
+
+  function clearDigits() {
+    typedPin = "";
+    syncDots();
+    document.getElementById("errLine").innerHTML = "";
+  }
+
+  function delDigit() {
+    typedPin = typedPin.slice(0, -1);
+    syncDots();
+  }
+
+  function unlockAll() {
+    playMusic();
+    blastFx(120);
+    goStep("st2", "theme-dark");
+  }
+
+  function loadPhoto(e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) {
+      var url = ev.target.result;
+      document.getElementById("artBox").innerHTML = '<img src="' + url + '">';
+      document.getElementById("tile0").innerHTML = '<img src="' + url + '">';
+    };
+    r.readAsDataURL(f);
+  }
+
+  var bCols = ["#ff0a54", "#ff758f", "#4cc9f0", "#f72585", "#ffbe0b", "#06d6a0", "#ff9f1c", "#7209b7", "#ff4d6d", "#3a86ff"];
+  var bQuotes = [
+    "শুভ জন্মদিন, অনলাইন বোন Roja! সবসময় হাসিখুশি থেকো ✨",
+    "দূর থেকে কেক পাঠানো গেল না, তাই ভার্চুয়াল কেক আর উইশ! 🎂",
+    "14 November 2014—একটা মিষ্টি বোনের জন্মদিন 🌟",
+    "অনলাইনে পরিচয় হলেও তোমার সম্মান একদম আপন বোনের মতো 👑",
+    "তোমার প্রতিটা মেসেজ আর আড্ডা মন ভালো করে দেয় 💬",
+    "পড়াশোনায় অনেক ভালো করো, পরিবারের মুখ উজ্জ্বল করো 📚",
+    "সবসময় নিরাপদে থেকো আর ভালো মানুষের সাথে থেকো 🌸",
+    "তোমার মনের সব সুন্দর স্বপ্ন যেন সত্যি হয় ✨",
+    "ভাইয়ার পক্ষ থেকে অনেক অনেক দোয়া ও শুভকামনা 🎈",
+    "সব বেলুন ফাটানো শেষ! এবার কেক কাটার পালা 🎂"
+  ];
+  var remB = 10;
+  var gridEl = document.getElementById("bGrid");
+
+  for (var i = 0; i < 10; i++) {
+    (function(idx) {
+      var el = document.createElement("div");
+      el.className = "b-orb";
+      el.style.background = bCols[idx];
+      el.innerHTML = "🎈";
+      el.onclick = function() {
+        if (this.className.indexOf("popped") === -1) {
+          this.className += " popped";
+          remB--;
+          var done = 10 - remB;
+          document.getElementById("bFill").style.width = (done * 10) + "%";
+          document.getElementById("bQuote").innerHTML = bQuotes[idx];
+          blastFx(25);
+          if (remB > 0) {
+            document.getElementById("bStatus").innerHTML = "🎈 আরও " + remB + "টি বেলুন বাকি আছে";
+          } else {
+            document.getElementById("bStatus").innerHTML = "🎉 ১০টিই ফাটানো শেষ! কেক আনলক হয়েছে!";
+            document.getElementById("bBtn").innerHTML = "জন্মদিনের কেক দেখো 🎂 →";
+            blastFx(100);
+          }
+        }
+      };
+      gridEl.appendChild(el);
+    })(i);
+  }
+
+  var ckStage = 0;
+  function runCake() {
+    if (ckStage === 0) {
+      var fl = document.getElementsByClassName("flame");
+      for (var i = 0; i < fl.length; i++) fl[i].style.display = "none";
+      document.getElementById("ckTitle").innerHTML = "এবার কেক কাটো 🔪";
+      document.getElementById("ckSub").innerHTML = "উইশ করা শেষ! প্রথম টুকরোটা কিন্তু তোমার...";
+      document.getElementById("ckBtn").innerHTML = "কেক কাটো 🍰";
+      blastFx(80);
+      ckStage = 1;
+    } else if (ckStage === 1) {
+      document.getElementById("cut1").style.display = "block";
+      document.getElementById("cut2").style.display = "block";
+      document.getElementById("ckTitle").innerHTML = "শুভ জন্মদিন, Roja! 🎉";
+      document.getElementById("ckSub").innerHTML = "দূর থেকে পাঠানো প্রথম স্লাইস তোমার জন্য! 🍰";
+      document.getElementById("ckBtn").innerHTML = "স্মৃতির অ্যালবাম খোলো 📖 →";
+      blastFx(110);
+      ckStage = 2;
+    } else {
+      goStep("st6", "theme-dark");
+    }
+  }
+
+  var chapters = [
+    { tag: "14 NOVEMBER 2014", head: "একটা মিষ্টি শুরু", body: "14 November 2014 তারিখে পৃথিবীতে এসেছিল আমাদের মিষ্টি অনলাইন বোন Roja।" },
+    { tag: "অনলাইন আড্ডা", head: "দূরত্ব যেখানে কোনো বাধা নয়", body: "একই শহরে না থেকেও সুন্দর কথা আর শ্রদ্ধাবোধে কীভাবে আপন বোনের মতো সম্পর্ক তৈরি হয়, তুমি তার সেরা উদাহরণ।" },
+    { tag: "বড় স্বপ্ন", head: "তারার মতো উজ্জ্বল ভবিষ্যৎ", body: "পড়াশোনা, সৃজনশীলতা আর ভালো কাজে তুমি যেন সবসময় সবার সেরা হয়ে এগিয়ে যাও।" },
+    { tag: "ভাইয়ার দোয়া", head: "সবসময় ভালো থেকো বোন", body: "প্রতিটি জন্মদিনে তোমার হাসি আরও বড় হোক আর জীবন ভরে উঠুক শান্তি ও সাফল্যে!" }
+  ];
+  var chIdx = 0;
+
+  function setTab(mode) {
+    document.getElementById("tabW").className = mode === "wall" ? "t-btn active" : "t-btn";
+    document.getElementById("tabB").className = mode === "book" ? "t-btn active" : "t-btn";
+    document.getElementById("wallGrid").style.display = mode === "wall" ? "grid" : "none";
+    document.getElementById("bookSheet").style.display = mode === "book" ? "block" : "none";
+  }
+
+  function flipStory(dir) {
+    chIdx = (chIdx + dir + chapters.length) % chapters.length;
+    document.getElementById("bkTag").innerHTML = chapters[chIdx].tag;
+    document.getElementById("bkHead").innerHTML = chapters[chIdx].head;
+    document.getElementById("bkBody").innerHTML = chapters[chIdx].body;
+    document.getElementById("bkNum").innerHTML = "পাতা " + (chIdx + 1) + " / " + chapters.length;
+  }
+
+  function openLetter() {
+    document.getElementById("envBox").style.display = "none";
+    document.getElementById("letterBox").style.display = "block";
+    document.getElementById("finalBtn").style.display = "inline-block";
+    blastFx(120);
+  }
+
+  function likeBlock(btn) {
+    var sp = btn.getElementsByClassName("cnt")[0];
+    sp.innerHTML = parseInt(sp.innerHTML, 10) + 1;
+    blastFx(15);
+  }
+
+  function toggleBless(id, card) {
+    var box = document.getElementById(id);
+    var st = card.getElementsByClassName("st")[0];
+    if (box.style.display === "block") {
+      box.style.display = "none";
+      st.innerHTML = "খুলতে ট্যাপ করো 🔑";
+    } else {
+      box.style.display = "block";
+      st.innerHTML = "✨ খোলা হয়েছে";
+      blastFx(30);
+    }
+  }
+
+  var fx = document.getElementById("fxCanvas");
+  var ctx = fx.getContext("2d");
+  var conf = [];
+
+  function res() {
+    fx.width = window.innerWidth;
+    fx.height = window.innerHeight;
+  }
+  window.addEventListener("resize", res);
+  res();
+
+  function blastFx(n) {
+    var cols = ["#ff0a54", "#ffd166", "#ff758f", "#ffffff", "#00f5d4", "#ffbe0b"];
+    for (var i = 0; i < n; i++) {
+      conf.push({
+        x: Math.random() * fx.width,
+        y: Math.random() * fx.height * 0.4 - 20,
+        vx: (Math.random() - 0.5) * 6,
+        vy: Math.random() * 4 + 2,
+        c: cols[Math.floor(Math.random() * cols.length)],
+        s: Math.random() * 6 + 4
+      });
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    for (var i = conf.length - 1; i >= 0; i--) {
+      var p = conf[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.s, p.s * 0.6);
+      if (p.y > fx.height) conf.splice(i, 1);
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
